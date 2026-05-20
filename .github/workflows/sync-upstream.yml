@@ -1,0 +1,30 @@
+name: 同步上游更新
+
+on:
+  schedule:
+    - cron: '0 2 * * 0'
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 获取上游 qdreader.js
+        run: |
+          curl -sL -o upstream_qdreader.js https://raw.githubusercontent.com/Yuheng0101/X/main/Tasks/QDReader/qdreader.js
+      - name: 对比文件
+        id: diff
+        run: |
+          if ! cmp -s qdreader.js upstream_qdreader.js; then
+            echo "changed=true" >> $GITHUB_OUTPUT
+          fi
+      - name: 更新文件
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          mv upstream_qdreader.js qdreader.js
+          git config user.name "liyunkkk"
+          git config user.email "liyunkkk@users.noreply.github.com"
+          git add qdreader.js
+          git commit -m "同步上游 qdreader.js"
+          git push
