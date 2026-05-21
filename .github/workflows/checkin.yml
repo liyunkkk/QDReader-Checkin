@@ -30,17 +30,4 @@ jobs:
           QDREADER_MESSAGE_BOX_ENABLE: "true"
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_USER_ID: ${{ secrets.TG_USER_ID }}
-      - name: "账号 2 签到"
-        run: node qdreader.js || true
-        env:
-          NODE_PATH: ${{ github.workspace }}/node_modules
-          QDREADER_COOKIE: ${{ secrets.QDREADER_COOKIE_2 }}
-          QDREADER_DEBUG: ${{ secrets.QDREADER_DEBUG }}
-          QDREADER_ADV_JOB_ENABLE: "true"
-          QDREADER_EXTRA_ADV_JOB_ENABLE: "true"
-          QDREADER_LOTTERY_ENABLE: "true"
-          QDREADER_WEEKLY_EXCHANGE_ENABLE: "true"
-          QDREADER_CHAPTER_CARD_ENABLE: "true"
-          QDREADER_MESSAGE_BOX_ENABLE: "true"
-          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
-          TG_USER_ID: ${{ secrets.TG_USER_ID }}
+
